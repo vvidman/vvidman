@@ -1,179 +1,117 @@
-# 👋 Hi, I'm Viktor Vidman (@vvidman)!
+# Viktor Vidman
 
-## 🎯 Software Architect | AI-Augmented Development | .NET / C# Specialist
+**Software Architect & Tech Lead · .NET / C# · Governed AI-Assisted Software Development**
 
-With 16+ years of experience designing and building complex software systems — most recently evolving toward **AI-augmented development workflows**, where the human orchestrates and the AI executes.
+Software architect since 2017 and tech lead, working with .NET and C# in a regulated software environment. My main area of interest is governed AI-assisted software development: how a development organisation can adopt AI coding assistants and agents in a controlled way. Alongside this I follow AI platform and LLMOps topics, mainly observability.
 
-After over a decade of backend and control software architecture, I'm now channeling that same systems-thinking discipline into a new domain: building reliable, structured pipelines where LLMs are first-class participants — not afterthoughts.
+The repositories below are my own projects, where I test these ideas in practice.
 
 > *"The human orchestrates, the AI executes."*
 
 ---
 
-## 🔧 Technology Stack
+## Focus
 
-**Core**
-- **C# / .NET 10** — Enterprise backend, pipelines, agentic systems
-- **SQL / PostgreSQL** — Complex schemas, optimization, observability stores
-- **Docker** — Local dev and deployment orchestration
-- **C++** — High-performance, real-time systems (legacy depth)
-
-**AI & LLM Tooling**
-- **Anthropic Claude API** — Prompt engineering, context engineering, agentic workflows
-- **LlamaSharp** — Local LLM inference in .NET
-- **GitHub Copilot** — AI-assisted development (IDE, CLI, Agent Mode, Copilot Spaces)
-- **Groq / OpenAI-compatible APIs** — Inference endpoint integration
-- **RAG pipelines** — Retrieval-Augmented Generation, vector stores, dual-store architecture
-
-**Architectural Expertise**
-- Human-in-the-loop pipeline design
-- Context engineering (3-tier: bootstrap → knowledge manifest → knowledge leaves)
-- Microservices, Clean Architecture, Vertical Slice
-- Event-driven design, CQRS, DDD
-- CI/CD pipeline design
+- **Governed AI-assisted development** – model tiering and approval for coding assistants, human revision gates, explicit boundaries between human decisions and AI execution
+- **Context engineering** – layered knowledge bases that give AI assistants the right context for the task
+- **AI observability** – structured tracing of LLM calls, retrieval steps and agent actions
+- **RAG and local inference in .NET** – retrieval pipelines, vector stores, local models via LlamaSharp
 
 ---
 
-## 💼 Professional Focus
-
-- 🤖 **AI-Augmented Development** — Designing workflows where LLMs are structured, validated participants
-- 🏗️ **Software Architecture** — Scalable, maintainable systems with explicit interfaces and human revision gates
-- 🔬 **Observability** — Structured tracing for AI pipelines (spans, traces, queryable metadata)
-- 🧪 **Agentic Systems** — Multi-agent orchestration, role simulation, prompt validation
-- 🐳 **DevOps** — Containerization, local-first infrastructure, Docker-based deployment
-
----
-
-## 🚀 Featured Projects
-
-### [Scaffold Protocol](https://github.com/vvidman/Dev_Scaffold)
-> Human-in-the-loop AI pipeline with explicit orchestration and revision gates
-
-- **Tech Stack:** C# / .NET 10, Named Pipes, Protobuf (gRPC), CLI
-- **Status:** ServiceHost complete (6 components), Agent.Protocol complete (4 proto files), CLI refactor in progress
-- **Highlights:** Thin CLI client, ServiceHost auto-start with retry logic, CommandEnvelope / EventEnvelope handling
-
----
-
-### [ChaosForge](https://github.com/vvidman/ChaosForge)
-> Multi-agent Scrum simulator — autonomous agents, structured roles, human revision gates
-
-- **Tech Stack:** C# / .NET 10
-- **Highlights:** Agent role simulation, revision gate philosophy, CLAUDE.md / memory.md alignment
-
----
-
-### [RagLab](https://github.com/vvidman/RagLab)
-> Handbuilt Retrieval-Augmented Generation pipeline in .NET/C#
-
-- **Tech Stack:** C# / .NET 10, LlamaSharp, Claude API, Clean Architecture, Vertical Slice
-- **Highlights:** Dual vector store, provider pattern, Qdrant integration (phase 2)
-
----
+## Projects
 
 ### [AiObservability](https://github.com/vvidman/AiObservability)
-> Lightweight cross-project observability library for .NET 10 AI pipelines
+Lightweight cross-project observability library for .NET 10 AI pipelines.
+Span/trace model with a pluggable `ITraceStore` (in-memory, JSON, PostgreSQL); storage is selected only in the composition root. Decisions documented as ADRs.
+`C# · .NET 10 · PostgreSQL · Npgsql · Docker`
 
-- **Tech Stack:** C# / .NET 10, PostgreSQL 16, Npgsql, Docker
-- **Instruments:** RagLab, ChaosForge, Scaffold Protocol
-- **Highlights:** Span/trace model, pluggable `ITraceStore` (InMemory / JSON / Postgres), composition-root-only storage selection, 7 ADRs
+### [InferRouter](https://github.com/vvidman/InferRouter)
+Self-hosted, provider-agnostic LLM inference proxy exposing a single OpenAI-compatible endpoint.
+Routes requests through a configurable fallback chain of cloud providers, with a local model as the final fallback. Config-driven error normalisation per provider, proactive rate-limit tracking.
+`C# · .NET 10 · ASP.NET Core · LlamaSharp / Ollama`
 
----
+### [SourceRAG](https://github.com/vvidman/SourceRAG)
+Chat-based semantic search over source repositories that uses the VCS itself as the proof store.
+Qdrant holds only vectors and source coordinates (revision, file, line range); chunk text is reconstructed from Git or SVN at query time. Blazor UI and an MCP host for AI agents.
+`C# · .NET · Qdrant · MediatR · Blazor · MCP`
 
-## 🧩 Workflow & Template Design
+### [RagLab](https://github.com/vvidman/RagLab)
+Hand-built Retrieval-Augmented Generation pipeline in .NET, documented step by step.
+Document loading, chunking, embeddings, dual vector store and observability, each component explicit.
+`C# · .NET 10 · LlamaSharp · Claude API · Clean Architecture · Vertical Slice`
 
-I don't just use AI tools — I design the workflows around them. These public template repositories reflect an architect's perspective on human+AI collaboration: how to structure context, close feedback loops between tools, and define explicit boundaries between what the human decides and what the AI executes.
+### [Scaffold Protocol](https://github.com/vvidman/Dev_Scaffold)
+Human-in-the-loop AI pipeline with explicit orchestration and revision gates.
+Thin CLI client talking to a local service host over named pipes with Protobuf-defined commands and events.
+`C# · .NET 10 · Named Pipes · Protobuf · CLI`
 
----
-
-### [AI Workflow Template — Claude Code](https://github.com/vvidman/claude-code-workflow-template)
-> Pairing a reasoning model with Claude Code for planning + implementation
-
-A repository template that closes the feedback loop between a reasoning model (planning, specs, ADRs) and Claude Code (implementation, review, progress tracking). The reference implementation of this workflow pattern.
-
-- Slash commands: `/new-feature`, `/review-ready`, `/review-fix`
-- Separation of concerns: specs and decisions written by human, review files and progress generated by Claude Code
-- Claude Code never runs git commands — human stays in control of the commit boundary
-
----
-
-### [AI Workflow Template — Codex CLI](https://github.com/vvidman/codex-workflow-template)
-> Same workflow pattern, ported to OpenAI Codex CLI
-
-A direct port of the Claude Code workflow template for teams using Codex CLI. Follows the identical loop and convention structure; not yet tested in production.
-
-- Skills: `$new-feature`, `$review-ready`, `$review-fix`
-- Identical workflow philosophy, different entry point file (`AGENTS.md`)
+### [ChaosForge](https://github.com/vvidman/ChaosForge)
+Multi-agent Scrum simulator: autonomous agents in structured roles, with human revision gates.
+`C# · .NET 10`
 
 ---
 
-### [AI-Augmented Contributor Knowledge Base](https://github.com/vvidman/contributor-knowledge-base-templates)
-> Tool-agnostic, 3-tier structured context for AI coding assistants
+## Workflow templates
 
-A template for setting up a layered knowledge base from day one — useful for both human contributors and AI coding assistants. The AI loads only what is relevant to the current task; it always knows *what exists* without loading *everything*.
+Public templates for structuring human + AI collaboration in a repository.
 
-- **Tier 1** — Root instruction file (always loaded, intentionally lean)
-- **Tier 2** — Category manifests (loaded when a category is relevant)
-- **Tier 3** — Specific knowledge files (loaded only when directly needed)
-- Tool-agnostic content with tool-specific entry points: `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.windsurfrules`, `copilot-instructions.md`
-- Conflict resolution priority: ADR > Domain > Architecture > Conventions > Toolchain
+### [AI Workflow Template – Claude Code](https://github.com/vvidman/claude-code-workflow-template)
+Pairs a reasoning model (planning, specs, ADRs) with Claude Code (implementation, review, progress tracking).
+Slash commands `/new-feature`, `/review-ready`, `/review-fix`. Specs and decisions are written by the human; Claude Code never runs git commands, so the human keeps the commit boundary.
 
----
+### [AI Workflow Template – Codex CLI](https://github.com/vvidman/codex-workflow-template)
+The same workflow ported to OpenAI Codex CLI (`AGENTS.md`, skills `$new-feature`, `$review-ready`, `$review-fix`). Not yet tested in production.
 
-## 📚 Articles & Blog Posts
-
-- 📝 [Diving into Quantum Computing](https://www.linkedin.com/pulse/diving-quantum-computing-viktor-vidman-palmf/?trackingId=J4bNn%2F3XT4ayUB3VWgZDtQ%3D%3D) — Quantum programming: determination and tool assessment
-- 📝 [A roadmap to reach Quantum Developer level](https://www.linkedin.com/pulse/roadmap-reach-quantum-developer-level-viktor-vidman-2z50f/) — Naive plan, where to go, what to do
-
-*More posts at [vvidman.github.io](https://vvidman.github.io)*
+### [Contributor Knowledge Base](https://github.com/vvidman/contributor-knowledge-base-templates)
+Tool-agnostic, three-tier context structure for human contributors and AI coding assistants:
+root instruction file (always loaded) → category manifests → specific knowledge files (loaded only when needed).
+Entry points for `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, `.windsurfrules` and `copilot-instructions.md`.
 
 ---
 
-## 🎓 Certifications & Training
+## Writing
 
-**Udemy — 2026**
-- 🏆 Claude Code: Beginner to Pro
-- 🏆 GitHub Copilot: Beginner to Pro
-- 🏆 Jenkins CI/CD
-- 🏆 Git Masterclass
-- 🏆 Ultimate Docker: Fast-Track Beginner to Advanced
-- 🏆 Microservices and Deployment using ASP.NET
+On [vvidman.github.io](https://vvidman.github.io):
 
-**Coursera — 2025–2026**
-- 🏆 Cloud Computing Primer: IaaS, PaaS, SaaS
-- 🏆 Generative AI: Elevate your Software Development Career — IBM
-- 🏆 Vibe Coding Fundamentals — University of Colorado System
-- 🏆 Foundations of AI and Machine Learning — Microsoft
-- 🏆 Programming in Python — Meta
+- **Governing AI Coding Assistants** – model tiers, choosing models without an eval lab, keeping a model register ([part 1](https://vvidman.github.io/posts/governing-ai-assistants-01-model-tiers.html))
+- **SourceRAG** – making a 2M-line legacy codebase queryable by AI ([part 1](https://vvidman.github.io/posts/sourcerag-00.html))
+- **InferRouter** – one endpoint, any provider ([part 1](https://vvidman.github.io/posts/inferrouter-01.html))
+- **Scaffold Protocol** – [The AI executes. You decide.](https://vvidman.github.io/posts/scaffold-protocol-the-ai-executes-you-decide.html)
+- **RagLab** – [building a RAG pipeline from scratch](https://vvidman.github.io/posts/raglab-01.html)
 
-**Microsoft Learn — 2026**
-- 🏆 GitHub Copilot: Intro · Responsible AI · Prompt Engineering · Advanced Features · IDE / CLI / GitHub.com · Agent Mode · Copilot Spaces · Consolidate Duplicate Logic · Agent Mode Application Development *(9 badges)*
-
-**Microsoft Learn — 2025**
-- 🏆 Azure Quantum *(6 badges)*
+On LinkedIn, from a parallel interest in quantum computing:
+[Diving into Quantum Computing](https://www.linkedin.com/pulse/diving-quantum-computing-viktor-vidman-palmf/) · [A roadmap to reach Quantum Developer level](https://www.linkedin.com/pulse/roadmap-reach-quantum-developer-level-viktor-vidman-2z50f/)
 
 ---
 
-## 💡 Currently Exploring
+## Stack
 
-- 🤖 **AI-Augmented Development** — Context engineering, agentic pipelines, human-in-the-loop design
-- 🔭 **RAG & Local LLM Inference** — LlamaSharp, Qdrant, dual vector store architectures
-- ⚛️ **Quantum Computing** — A parallel interest alongside AI; on the back-burner for now, but not forgotten
-
----
-
-## 🤝 Connect With Me
-
-- 💼 [LinkedIn](https://www.linkedin.com/in/viktor-vidman-55a2a197/)
-- 🌐 [Blog — vvidman.github.io](https://vvidman.github.io)
-- 📧 [vvidman@gmail.com](mailto:vvidman@gmail.com)
+**Core:** C# / .NET 10 · ASP.NET Core · Blazor · PostgreSQL · Docker · C++
+**AI & LLM:** Claude API · OpenAI-compatible APIs (Groq, Gemini) · LlamaSharp · Ollama · Qdrant · MCP · GitHub Copilot
+**Patterns used in my own projects:** Clean Architecture · Vertical Slice · CQRS · DDD · event-driven design · microservices · human-in-the-loop pipelines
 
 ---
 
-<div align="center">
+## Selected certifications
 
-### ⭐ *"The human orchestrates, the AI executes."*
+- AI in C# using the Microsoft Agent Framework – Udemy, 2026
+- AI Guardrails & Cybersecurity – AI Agents, Red Teaming – Udemy, 2026
+- Claude Code: Beginner to Pro – Udemy, 2026
+- GitHub Copilot learning path – Microsoft Learn, 2026 (9 badges)
 
-*Open to professional conversations, collaborations, and opportunities in AI-augmented software engineering.*
+Full list on [LinkedIn](https://www.linkedin.com/in/viktor-vidman/).
 
-</div>
+---
+
+## Currently exploring
+
+- Governance patterns for AI coding assistants in regulated environments
+- RAG and local LLM inference in .NET
+- Quantum computing – a parallel interest, on the back burner for now
+
+---
+
+## Connect
+
+[LinkedIn](https://www.linkedin.com/in/viktor-vidman/) · [Blog](https://vvidman.github.io)
